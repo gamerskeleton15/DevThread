@@ -1,8 +1,10 @@
 import fs from 'fs';
 import path from 'path';
+import { cache } from 'react';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import html from 'remark-html';
+import { notFound } from 'next/navigation';
 import { selectPostBySlug, selectAllPosts, PostRow } from '../db/queries';
 import { sanitizePostHtml } from './sanitize';
 
@@ -154,7 +156,12 @@ export async function getAllPostIds(): Promise<{ slug: string }[]> {
   return Array.from(slugs).map((slug) => ({ slug }));
 }
 
-export async function getPostData(slug: string): Promise<PostContent> {
+export const getPostData = cache(async (slug: string): Promise<PostContent> => {
+  // Prevent path traversal if a malformed slug is requested
+  if (!/^[a-zA-Z0-9-_]+$/.test(slug)) {
+    notFound();
+  }
+
   // 1) Try an authored MDX file first.
   const fullPath = path.join(postsDirectory, `${slug}.mdx`);
   if (fs.existsSync(fullPath)) {
@@ -197,5 +204,6 @@ export async function getPostData(slug: string): Promise<PostContent> {
     };
   }
 
-  throw new Error(`Post not found: ${slug}`);
-}
+  // Return a clean HTTP 404 instead of crashing with HTTP 500
+  notFound();
+});
