@@ -75,6 +75,12 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,100..900&family=DM+Sans:opsz,wght@9..40,100..1000&family=JetBrains+Mono:opsz,wght@8..144,100..800&display=swap"
         />
+        <Script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="327132"
+          data-cfasync="false"
+          strategy="afterInteractive"
+        />
         <GoogleTagManager />
       </head>
       <body>
