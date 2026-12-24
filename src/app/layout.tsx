@@ -108,6 +108,12 @@ export default function RootLayout({
             strategy="afterInteractive"
           />
         )}
+        <Script
+          id="adsterra-social-bar"
+          src="https://bauval.org/14/810cf308fdcff159b744bbede5752a21"
+          data-cfasync="false"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
